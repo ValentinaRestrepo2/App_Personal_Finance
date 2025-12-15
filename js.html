@@ -1,0 +1,52 @@
+<script>
+let movimientos = [];
+
+
+function guardar() {
+const data = {
+valor: document.getElementById('valor').value,
+tipo: document.getElementById('tipo').value,
+categoria: document.getElementById('categoria').value,
+descripcion: document.getElementById('descripcion').value,
+cuenta: document.getElementById('cuenta').value,
+medio: document.getElementById('cuenta').value,
+pagado: document.getElementById('pagado').checked,
+fecha: new Date()
+};
+google.script.run.withSuccessHandler(cargar).guardarMovimiento(data);
+}
+
+
+function cargar() {
+google.script.run.withSuccessHandler(data => {
+movimientos = data;
+renderTabla();
+renderResumen();
+}).obtenerMovimientos();
+}
+
+
+function renderTabla() {
+let html = '<tr><th>Fecha</th><th>Tipo</th><th>Valor</th><th>Categoría</th><th>Cuenta</th></tr>';
+movimientos.forEach(m => {
+html += `<tr><td>${new Date(m.fecha).toLocaleDateString()}</td><td>${m.tipo}</td><td>$${m.valor}</td><td>${m.categoria}</td><td>${m.cuenta}</td></tr>`;
+});
+document.getElementById('tabla').innerHTML = html;
+}
+
+
+function renderResumen() {
+let ingresos = 0, gastos = 0, credito = 0;
+movimientos.forEach(m => {
+if (m.tipo === 'ingreso') ingresos += Number(m.valor);
+if (m.tipo === 'gasto') gastos += Number(m.valor);
+if (m.cuenta === 'Crédito' && !m.pagado) credito += Number(m.valor);
+});
+document.getElementById('ingresos').innerText = 'Ingresos: $' + ingresos;
+document.getElementById('gastos').innerText = 'Gastos: $' + gastos;
+document.getElementById('credito').innerText = 'Créditos Pendientes: $' + credito;
+}
+
+
+window.onload = cargar;
+</script>

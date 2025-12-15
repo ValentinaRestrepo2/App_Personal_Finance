@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<?!= include('css'); ?>
+</head>
+<body>
+<header>💰 Finanzas Personales</header>
+
+
+<section class="cards">
+<div class="card" id="ingresos">Ingresos: $0</div>
+<div class="card" id="gastos">Gastos: $0</div>
+<div class="card" id="credito">Créditos Pendientes: $0</div>
+</section>
+
+
+<section class="form">
+<h3>Registrar Movimiento</h3>
+<input id="valor" type="number" placeholder="Valor">
+<select id="tipo">
+<option value="ingreso">Ingreso</option>
+<option value="gasto">Gasto</option>
+</select>
+<select id="categoria">
+<option>Transporte</option>
+<option>Comida</option>
+<option>Viaje</option>
+<option>Entretenimiento</option>
+</select>
+<input id="descripcion" placeholder="Descripción">
+<select id="cuenta">
+<option>Crédito</option>
+<option>Débito</option>
+<option>Efectivo</option>
+<option>Transferencia</option>
+</select>
+<label><input type="checkbox" id="pagado"> Crédito pagado</label>
+<button onclick="guardar()">Guardar</button>
+</section>
+
+
+<section class="charts">
+<canvas id="categoriaChart"></canvas>
+<canvas id="mesChart"></canvas>
+</section>
+
+
+<section>
+<h3>Movimientos</h3>
+<table id="tabla"></table>
+</section>
+
+
+<?!= include('js'); ?>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
